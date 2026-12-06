@@ -93,44 +93,6 @@ module port_profile(w, bottom, top, bevel) {
              [w/2-bevel,top],[-w/2+bevel,top],[-w/2,top-bevel]]);
 }
 
-module snake_side() {
-    // Points traced in the coordinate system of the supplied artwork.
-    difference() {
-        polygon([[368,16],[318,16],[207,45],[192,52],[103,158],
-                 [156,277],[284,350],[296,363],[326,433],[341,456],
-                 [341,406],[352,397],[368,403],[384,397],[397,406],
-                 [397,456],[411,433],[441,363],[453,350],[578,277],
-                 [629,158],[543,52],[528,45],[418,16]]);
-        polygon([[368,11],[315,17],[270,64],[310,186],[330,225],
-                 [345,282],[368,286],[391,282],[406,225],[426,186],
-                 [465,64],[421,17]]);
-        for (dir = [-1,1]) translate([368,0]) scale([dir,1])
-            translate([-368,0]) {
-                polygon([[205,103],[162,161],[191,263],[282,300],
-                         [299,321],[298,278],[179,158]]);
-                polygon([[318,344],[340,367],[333,376],[319,363]]);
-            }
-    }
-    polygon([[315,21],[420,21],[451,65],[408,101],[327,101],[284,65]]);
-    polygon([[291,89],[324,111],[410,111],[444,89],[432,131],
-             [397,159],[340,159],[303,131]]);
-    polygon([[315,156],[337,170],[399,170],[421,156],[410,196],
-             [381,217],[355,217],[326,196]]);
-    polygon([[338,218],[354,228],[381,228],[397,218],
-             [388,286],[368,301],[348,286]]);
-    for (dir = [-1,1]) translate([368,0]) scale([dir,1])
-        translate([-368,0])
-            polygon([[185,311],[252,351],[281,476],[306,543],[275,514]]);
-    polygon([[369,410],[385,486],[392,500],[399,542],
-             [369,499],[339,542],[345,502],[352,487]]);
-}
-
-module snake_logo() {
-    // Face outward on the underside. Widen very fine channels for FDM.
-    scale(29/526) translate([-366,-279.5,0])
-        offset(delta=-2) snake_side();
-}
-
 module tray() {
     difference() {
         body(tray_height);
@@ -147,7 +109,6 @@ module tray() {
             scale([dir,1,1]) translate([inner_x/2-eps,0,0])
                 rotate([90,0,90]) linear_extrude((outer_x-inner_x)/2+2)
                     port_profile(18, floor_thickness+0.2, floor_thickness+22.4, 4);
-        translate([0,0,-eps]) linear_extrude(0.65+eps) snake_logo();
         for (x = [-25,-20,-15,15,20,25])
             translate([x,outer_y/2+eps,12]) side_grip();
         // Floor vents over two rows, clear of the screw lands.

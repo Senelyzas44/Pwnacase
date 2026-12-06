@@ -1,6 +1,6 @@
-# ANGIS Pwnagotchi case
+# Pwnagotchi case
 
-The tray and bezel STLs are in millimeters and are already oriented for printing. The front preview includes an illustrative e-paper display and screws. The rear preview shows the engraved snake.
+The tray and bezel STLs are in millimeters and are already oriented for printing. The front preview includes an illustrative e-paper display and screws. The rear preview shows the underside and ventilation slots.
 
 | Feature | Size |
 | --- | --- |
@@ -17,10 +17,8 @@ The bezel has rounded outline corners, a 0.9 mm outer edge radius and a 0.65 mm 
 ## Print and assemble
 
 1. Compare the cavity, screen opening and connector access with your assembled hardware. Measure across the widest plates, any protruding screws and the wiring. Screen placement and port clearance were estimated from the photos. To tune the fit, edit the dimensions at the top of the OpenSCAD file, select the part, render with F6 and export the STL.
-2. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Slice both STLs in their supplied orientation. The bezel prints exterior face down. Check the tray engraving, the bridges over the port windows, and the bezel screw seats in your slicer's layer preview. The parts are designed to print without supports.
+2. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Slice both STLs in their supplied orientation. The bezel prints exterior face down. Check the bridges over the port windows, and the bezel screw seats in your slicer's layer preview. The parts are designed to print without supports.
 3. Place the hardware in the tray with the display facing the bezel and the long connector row facing the two long-side access windows. If the stack moves, add thin, nonconductive foam shims where they bear on rigid plate edges. Keep pressure off the display glass and battery.
 4. Use four M2.5 × 8 mm flat-head screws. The tray uses 2.2 mm printed pilot holes. Tap them for standard machine screws if needed, and tighten by hand. Check your cable plugs in the access openings before tightening the bezel.
 
-The underside has a 29 mm wide, 0.65 mm deep engraving traced from the supplied ANGIS snake. The fine gaps were widened for printing. The recessed surface may benefit from a contrasting paint fill.
-
-[Tray STL](angis-tray.stl) · [Bezel STL](angis-bezel.stl) · [OpenSCAD model](angis-case.scad) · [Front preview](angis-case-preview.jpg) · [Snake preview](angis-snake-preview.jpg)
+[Tray STL](angis-tray.stl) · [Bezel STL](angis-bezel.stl) · [OpenSCAD model](angis-case.scad) · [Front preview](angis-case-preview.jpg) · [Rear preview](angis-rear-preview.jpg)
