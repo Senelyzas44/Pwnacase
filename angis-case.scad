@@ -14,15 +14,15 @@ screen_y = 0;
 
 $fn = 48;
 eps = 0.04;
-floor_thickness = 2.8;
-bezel_thickness = 3.2;
+floor_thickness = 2.4;
+bezel_thickness = 2.8;
 inner_x = stack_length + 2 * side_clearance;
 inner_y = stack_width + 2 * side_clearance;
-outer_x = inner_x + 16;
-outer_y = inner_y + 12;
+outer_x = inner_x + 13.6;
+outer_y = inner_y + 7.2;
 tray_height = floor_thickness + stack_height + vertical_clearance;
-screw_x = inner_x/2 + 3.9;
-screw_y = inner_y/2 - 1.1;
+screw_x = inner_x/2 + 2.85;
+screw_y = inner_y/2 - 1.6;
 
 module clipped_rectangle(w, d, c) {
     polygon([
@@ -34,7 +34,7 @@ module clipped_rectangle(w, d, c) {
 module case_outline(inset = 0) {
     // Smooth the vertices of the clipped outline while keeping its flat faces.
     offset(r=1.6-inset) offset(delta=-1.6)
-        clipped_rectangle(outer_x, outer_y, 4.2);
+        clipped_rectangle(outer_x, outer_y, 3.5);
 }
 
 module body(height) {
@@ -83,7 +83,7 @@ module at_screws() {
 
 module side_grip() {
     // Chamfered recess, open to the tray rim for support-free printing.
-    rotate([90,0,0]) linear_extrude(2.2)
+    rotate([90,0,0]) linear_extrude(1.25)
         polygon([[-0.9,0],[0.9,0],[1.55,0.65],[1.55,29],[-1.55,29],[-1.55,0.65]]);
 }
 
@@ -139,14 +139,14 @@ module tray() {
         // A center rib separates the two adjacent ports from the third.
         translate([-19,-inner_y/2+1,0]) rotate([90,0,0])
             linear_extrude((outer_y-inner_y)/2+1+eps)
-                port_profile(31, 5.5, 23, 5);
+                port_profile(31, floor_thickness+2.7, floor_thickness+20.2, 5);
         translate([20.5,-inner_y/2+1,0]) rotate([90,0,0])
             linear_extrude((outer_y-inner_y)/2+1+eps)
-                port_profile(29, 5.5, 23, 5);
+                port_profile(29, floor_thickness+2.7, floor_thickness+20.2, 5);
         for (dir = [-1,1])
             scale([dir,1,1]) translate([inner_x/2-eps,0,0])
                 rotate([90,0,90]) linear_extrude((outer_x-inner_x)/2+2)
-                    port_profile(18, 3.0, 25.2, 4);
+                    port_profile(18, floor_thickness+0.2, floor_thickness+22.4, 4);
         translate([0,0,-eps]) linear_extrude(0.65+eps) snake_logo();
         for (x = [-25,-20,-15,15,20,25])
             translate([x,outer_y/2+eps,12]) side_grip();

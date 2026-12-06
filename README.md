@@ -8,11 +8,11 @@ The tray and bezel STLs are in millimeters and are already oriented for printing
 | Tray interior | 72.1 × 33.1 mm |
 | Clearance from tray floor to bezel underside | 26.85 mm |
 | Centered display opening | 61 × 25 mm at the narrowest point |
-| Exterior | 88.1 × 45.1 × 32.85 mm |
+| Exterior | 85.7 × 40.3 × 32.05 mm |
 
 The Raspberry Pi Zero W PCB measures 65 × 30 mm. It fits within the 72.1 × 33.1 mm cavity. The complete PiSugar clone, display, header, battery and wiring must fit within the estimated 71 × 32 × 26 mm target to retain the intended clearance. The clone's exact dimensions and plug positions were estimated from photos.
 
-The bezel has rounded outline corners, a 0.9 mm outer edge radius and a 0.65 mm screen lip radius on the exposed face.
+The bezel has rounded outline corners, a 0.9 mm outer edge radius and a 0.65 mm screen lip radius on the exposed face. Use the tray and bezel from the same revision. The slim version has a tighter screw pattern.
 
 ## Print and assemble
 
