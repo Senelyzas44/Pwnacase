@@ -1,0 +1,26 @@
+# ANGIS Pwnagotchi case
+
+The tray and bezel STLs are in millimeters and are already oriented for printing. The front preview includes an illustrative e-paper display and screws. The rear preview shows the engraved snake.
+
+| Feature | Size |
+| --- | --- |
+| Estimated hardware envelope | 71 × 32 × 26 mm |
+| Tray interior | 72.1 × 33.1 mm |
+| Clearance from tray floor to bezel underside | 26.85 mm |
+| Centered display opening | 61 × 25 mm at the narrowest point |
+| Exterior | 88.1 × 45.1 × 32.85 mm |
+
+The Raspberry Pi Zero W PCB measures 65 × 30 mm. It fits within the 72.1 × 33.1 mm cavity. The complete PiSugar clone, display, header, battery and wiring must fit within the estimated 71 × 32 × 26 mm target to retain the intended clearance. The clone's exact dimensions and plug positions were estimated from photos.
+
+The bezel has rounded outline corners, a 0.9 mm outer edge radius and a 0.65 mm screen lip radius on the exposed face.
+
+## Print and assemble
+
+1. Compare the cavity, screen opening and connector access with your assembled hardware. Measure across the widest plates, any protruding screws and the wiring. Screen placement and port clearance were estimated from the photos. To tune the fit, edit the dimensions at the top of the OpenSCAD file, select the part, render with F6 and export the STL.
+2. Start with PETG, a 0.4 mm nozzle, 0.2 mm layers and three perimeters. Slice both STLs in their supplied orientation. The bezel prints exterior face down. Check the tray engraving, the bridges over the port windows, and the bezel screw seats in your slicer's layer preview. The parts are designed to print without supports.
+3. Place the hardware in the tray with the display facing the bezel and the long connector row facing the two long-side access windows. If the stack moves, add thin, nonconductive foam shims where they bear on rigid plate edges. Keep pressure off the display glass and battery.
+4. Use four M2.5 × 8 mm flat-head screws. The tray uses 2.2 mm printed pilot holes. Tap them for standard machine screws if needed, and tighten by hand. Check your cable plugs in the access openings before tightening the bezel.
+
+The underside has a 29 mm wide, 0.65 mm deep engraving traced from the supplied ANGIS snake. The fine gaps were widened for printing. The recessed surface may benefit from a contrasting paint fill.
+
+[Tray STL](angis-tray.stl) · [Bezel STL](angis-bezel.stl) · [OpenSCAD model](angis-case.scad) · [Front preview](angis-case-preview.jpg) · [Snake preview](angis-snake-preview.jpg)
