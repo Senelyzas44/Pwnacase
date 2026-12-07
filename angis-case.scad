@@ -121,10 +121,10 @@ module tray() {
         // Floor vents over two rows, clear of the screw lands.
         for (x = [-29,-24,-19,19,24,29], y = [-7,7])
             translate([x-0.8,y-4,-eps]) cube([1.6,8,floor_thickness+2*eps]);
-        // Blind pilot holes for an M2 × 0.4 tap.
+        // Blind bores for brass M2 heat-set inserts.
         at_screws()
             translate([0,0,tray_height-6])
-                cylinder(h=6+eps,d=1.65);
+                cylinder(h=6+eps,d=2.5);
     }
 }
 
