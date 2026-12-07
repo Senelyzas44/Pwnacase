@@ -12,6 +12,13 @@ screen_width = 25.0;
 screen_x = 0;
 screen_y = 0;
 
+// Measure the rigid top plate at the rail locations, with the flex cable clear.
+retainer_width = 31.0;
+retainer_length = 70.0;
+retainer_depth = 2.5;
+retainer_tray_gap = 0.20;
+retainer_lead = 0.4;
+
 $fn = 48;
 eps = 0.04;
 floor_thickness = 2.4;
@@ -123,9 +130,36 @@ module tray() {
     }
 }
 
+// Profile coordinates are radial distance from the center and assembled Z.
+module retaining_rail(opening, cavity, span) {
+    inner_face = opening/2;
+    outer_face = cavity/2-retainer_tray_gap;
+    assert(outer_face-inner_face >= 0.6,
+           "Retainer needs at least 0.6 mm wall thickness");
+    rotate([90,0,0]) linear_extrude(span, center=true)
+        polygon([[inner_face,eps],[inner_face,-retainer_depth+retainer_lead],
+                 [inner_face+retainer_lead,-retainer_depth],
+                 [outer_face,-retainer_depth],[outer_face,eps]]);
+}
+
+module bezel_retainers() {
+    // The side rails sit clear of the glass. Split both end rails
+    // around the center so the display flex tail can pass between them.
+    for (side = [-1,1]) {
+        scale([1,side,1]) rotate([0,0,90])
+            retaining_rail(retainer_width,inner_y,40);
+        for (y = [-10.5,10.5])
+            translate([0,y,0]) scale([side,1,1])
+                retaining_rail(retainer_length,inner_x,5.5);
+    }
+}
+
 module bezel() {
     difference() {
-        bezel_blank();
+        union() {
+            bezel_blank();
+            bezel_retainers();
+        }
         translate([screen_x,screen_y,0]) display_cutout();
         at_screws() translate([0,0,-eps])
             cylinder(h=bezel_thickness+2*eps,d=2.95);

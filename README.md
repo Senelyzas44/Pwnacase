@@ -1,6 +1,6 @@
 # Pwnagotchi case
 
-The tray and bezel STLs are in millimeters and are already oriented for printing. The front preview includes an illustrative e-paper display and screws. The rear preview shows the underside and ventilation slots.
+The tray and bezel STLs are in millimeters and are already oriented for printing. The front preview includes an illustrative e-paper display and screws. The rear preview shows the underside and ventilation slots. The bezel underside preview shows the retaining rails.
 
 | Feature | Size |
 | --- | --- |
@@ -14,6 +14,12 @@ The Raspberry Pi Zero W PCB measures 65 × 30 mm. It fits within the 72.1 × 33.
 
 The bezel has rounded outline corners, a 0.9 mm outer edge radius and a 0.65 mm screen lip radius on the exposed face. Use the tray and bezel from the same revision. The slim version has a tighter screw pattern.
 
+## Bezel with retaining rails
+
+The revised bezel fits the existing slim tray and uses the same screws. The rails extend 2.5 mm below the bezel. The nominal opening between them is 70.0 × 31.0 mm, with a tapered lead-in and a gap in both end rails for the flex cable. The opening is sized for the rigid plate near the top of the stack, based on the photo.
+
+Before tightening the screws, lower the bezel by hand. It should seat flush without pinching glass or trapping the ribbon. Measure the rigid plate across the points where the rails touch. Adjust `retainer_width` and `retainer_length` in OpenSCAD if needed, allowing about 0.2–0.4 mm of total running clearance after accounting for your printer. These rails limit movement in the plane of the display. If the stack still moves vertically, add a thin nonconductive foam shim at a rigid rear plate edge and keep pressure off the display and battery.
+
 ## Print and assemble
 
 1. Compare the cavity, screen opening and connector access with your assembled hardware. Measure across the widest plates, any protruding screws and the wiring. Screen placement and port clearance were estimated from the photos. To tune the fit, edit the dimensions at the top of the OpenSCAD file, select the part, render with F6 and export the STL.
@@ -21,4 +27,4 @@ The bezel has rounded outline corners, a 0.9 mm outer edge radius and a 0.65 mm 
 3. Place the hardware in the tray with the display facing the bezel and the long connector row facing the two long-side access windows. If the stack moves, add thin, nonconductive foam shims where they bear on rigid plate edges. Keep pressure off the display glass and battery.
 4. Use four M2.5 × 8 mm flat-head screws. The tray uses 2.2 mm printed pilot holes. Tap them for standard machine screws if needed, and tighten by hand. Check your cable plugs in the access openings before tightening the bezel.
 
-[Tray STL](angis-tray.stl) · [Bezel STL](angis-bezel.stl) · [OpenSCAD model](angis-case.scad) · [Front preview](angis-case-preview.jpg) · [Rear preview](angis-rear-preview.jpg)
+[Tray STL](angis-tray.stl) · [Bezel STL](angis-bezel.stl) · [OpenSCAD model](angis-case.scad) · [Front preview](angis-case-preview.jpg) · [Rear preview](angis-rear-preview.jpg) · [Retaining rails preview](angis-bezel-underside.jpg)
