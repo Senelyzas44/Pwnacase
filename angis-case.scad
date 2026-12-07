@@ -121,12 +121,10 @@ module tray() {
         // Floor vents over two rows, clear of the screw lands.
         for (x = [-29,-24,-19,19,24,29], y = [-7,7])
             translate([x-0.8,y-4,-eps]) cube([1.6,8,floor_thickness+2*eps]);
+        // Blind pilot holes for an M2 × 0.4 tap.
         at_screws()
-            translate([0,0,tray_height-8])
-                cylinder(h=8+eps,d=2.2);
-        at_screws()
-            translate([0,0,tray_height-0.8])
-                cylinder(h=0.8+eps,d1=2.2,d2=2.9);
+            translate([0,0,tray_height-6])
+                cylinder(h=6+eps,d=1.65);
     }
 }
 
@@ -161,11 +159,9 @@ module bezel() {
             bezel_retainers();
         }
         translate([screen_x,screen_y,0]) display_cutout();
+        // Straight M2 clearance holes. Pan heads seat on the flat face.
         at_screws() translate([0,0,-eps])
-            cylinder(h=bezel_thickness+2*eps,d=2.95);
-        // Flat-head M2.5 seats.
-        at_screws() translate([0,0,bezel_thickness-1.25])
-            cylinder(h=1.25+eps,d1=2.95,d2=5.1);
+            cylinder(h=bezel_thickness+2*eps,d=2.3);
         for (x = [-29,-24,24,29])
             translate([x-1.25,(outer_y+screen_width)/4-0.9,bezel_thickness-0.6])
                 linear_extrude(0.6+eps)
